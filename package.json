@@ -1,0 +1,87 @@
+{
+  "name": "dependency-visualizer",
+  "displayName": "Dependency Visualizer",
+  "description": "Build and explore a graph of local C/C++ include dependencies in a workspace.",
+  "version": "0.1.1",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "C++",
+    "include",
+    "dependencies",
+    "graph",
+    "visualization"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onCommand:dependencyVisualizer.analyzeWorkspace",
+    "onCommand:dependencyVisualizer.analyzeCurrentFile",
+    "onCommand:dependencyVisualizer.refreshGraph"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dependencyVisualizer.analyzeWorkspace",
+        "title": "Dependency Visualizer: Analyze Workspace",
+        "category": "Dependency Visualizer"
+      },
+      {
+        "command": "dependencyVisualizer.analyzeCurrentFile",
+        "title": "Dependency Visualizer: Analyze Current File",
+        "category": "Dependency Visualizer"
+      },
+      {
+        "command": "dependencyVisualizer.refreshGraph",
+        "title": "Dependency Visualizer: Refresh Graph",
+        "category": "Dependency Visualizer"
+      }
+    ],
+    "configuration": {
+      "title": "Dependency Visualizer",
+      "properties": {
+        "dependencyVisualizer.includePaths": {
+          "type": "array",
+          "default": ["include"],
+          "items": {
+            "type": "string"
+          },
+          "description": "Additional include directories relative to each workspace folder. Example: [\"include\", \"src\"]"
+        },
+        "dependencyVisualizer.exclude": {
+          "type": "array",
+          "default": [
+            "**/.git/**",
+            "**/node_modules/**",
+            "**/build/**",
+            "**/dist/**",
+            "**/out/**",
+            "**/obj/**"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Glob patterns excluded from workspace scanning."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('out', { recursive: true, force: true })\"",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run compile",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "typescript": "^5.7.2"
+  }
+}
